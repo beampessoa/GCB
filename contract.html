@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrato - Portal de Evidências da Qualidade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════ HEADER ══════════════════════════════════════ -->
+<header>
+  <div class="logo-area">
+    <a href="index.html" style="display:flex; align-items:center; gap:14px; text-decoration:none;">
+      <div style="font-family:'Rajdhani';font-weight:700;font-size:20px;color:var(--accent);">◆</div>
+      <div class="logo-divider"></div>
+      <div class="logo-text">
+        Portal de Evidências
+        <span>Qualidade v1.0</span>
+      </div>
+    </a>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:16px;">
+    <span id="header-contrato-id" style="font-size:12px; color:var(--muted);"></span>
+    <button class="btn btn-sm" onclick="window.location.href='index.html'">← Voltar</button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════ SIDEBAR ══════════════════════════════════════ -->
+<aside id="sidebar">
+  <div style="padding:16px;">
+    <div style="font-size:11px; font-weight:600; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em; margin-bottom:12px;">Módulos</div>
+  </div>
+  <a class="sidebar-item active" onclick="selectModule('info')">Informações</a>
+  <a class="sidebar-item" onclick="selectModule('docs')">Documentos</a>
+  <a class="sidebar-item" onclick="selectModule('lvs')">LVS</a>
+  <a class="sidebar-item" onclick="selectModule('publish')">Publicação</a>
+</aside>
+
+<!-- ══════════════════════════════════════ MAIN ══════════════════════════════════════ -->
+<main class="with-sidebar">
+
+  <!-- INFORMAÇÕES -->
+  <div class="page active" id="module-info">
+    <h1 class="page-title">Informações do Contrato</h1>
+
+    <div style="max-width:800px;">
+      <div class="card">
+        <div class="card-title">Dados Gerais</div>
+        <div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div>
+            <div class="stat-label">ID do Contrato</div>
+            <div style="color:var(--white); margin-top:4px;" id="info-id"></div>
+          </div>
+          <div>
+            <div class="stat-label">Status</div>
+            <div style="margin-top:4px;" id="info-status"></div>
+          </div>
+          <div>
+            <div class="stat-label">Empresa</div>
+            <div style="color:var(--white); margin-top:4px;" id="info-empresa"></div>
+          </div>
+          <div>
+            <div class="stat-label">Cliente</div>
+            <div style="color:var(--white); margin-top:4px;" id="info-cliente"></div>
+          </div>
+          <div>
+            <div class="stat-label">Número do Contrato</div>
+            <div style="color:var(--white); margin-top:4px;" id="info-numero"></div>
+          </div>
+          <div>
+            <div class="stat-label">Objeto</div>
+            <div style="color:var(--white); margin-top:4px;" id="info-objeto"></div>
+          </div>
+          <div>
+            <div class="stat-label">Fiscal</div>
+            <div style="color:var(--white); margin-top:4px;" id="info-fiscal"></div>
+          </div>
+          <div></div>
+          <div style="grid-column:1;">
+            <div class="stat-label">Data Início</div>
+            <div style="color:var(--white); margin-top:4px;" id="info-data-inicio"></div>
+          </div>
+          <div style="grid-column:2;">
+            <div class="stat-label">Data Término</div>
+            <div style="color:var(--white); margin-top:4px;" id="info-data-termino"></div>
+          </div>
+        </div>
+        <div class="card-footer" style="margin-top:24px;">
+          <button class="btn btn-primary" onclick="editarContrato()">Editar</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div class="card-title">Estatísticas</div>
+        <div style="margin-top:16px; display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;">
+          <div>
+            <div class="stat-label">Total Documentos</div>
+            <div style="font-size:24px; font-weight:700; color:var(--accent); margin-top:4px;" id="stat-docs"></div>
+          </div>
+          <div>
+            <div class="stat-label">Itens LVS</div>
+            <div style="font-size:24px; font-weight:700; color:var(--accent); margin-top:4px;" id="stat-lvs"></div>
+          </div>
+          <div>
+            <div class="stat-label">Progresso (%)</div>
+            <div style="font-size:24px; font-weight:700; color:var(--accent); margin-top:4px;" id="stat-progress"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTOS -->
+  <div class="page" id="module-docs">
+    <h1 class="page-title">Documentos</h1>
+
+    <div class="section-header">
+      <div class="section-header-left">
+        <h2>Arquivos do Contrato</h2>
+        <span class="section-header-subtitle" id="docs-count">0 documentos</span>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="openUploadDocModal()">+ Upload</button>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span style="color:var(--muted);">🔍</span>
+      <input type="text" placeholder="Buscar documento..." onkeyup="searchDocs(this.value)">
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Tipo</th>
+          <th>Código</th>
+          <th>Revisão</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="docs-tbody">
+        <!-- Preenchido via JS -->
+      </tbody>
+    </table>
+
+    <div class="no-results" id="no-results-docs">
+      <p>Nenhum documento enviado</p>
+    </div>
+  </div>
+
+  <!-- LVS -->
+  <div class="page" id="module-lvs">
+    <h1 class="page-title">Lista de Verificação de Sistema (LVS)</h1>
+
+    <div class="section-header">
+      <div class="section-header-left">
+        <h2>Itens da LVS</h2>
+        <span class="section-header-subtitle" id="lvs-count">0 itens</span>
+      </div>
+      <div class="toolbar">
+        <button class="filter-btn active" onclick="filterLVS('all', this)">Todos</button>
+        <button class="filter-btn" onclick="filterLVS('Sem evidência', this)">Sem Evidência</button>
+        <button class="filter-btn" onclick="filterLVS('Evidência apresentada', this)">Com Evidência</button>
+        <button class="filter-btn" onclick="filterLVS('Pendente', this)">Pendentes</button>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span style="color:var(--muted);">🔍</span>
+      <input type="text" placeholder="Buscar código, pergunta ou documento..." onkeyup="searchLVS(this.value)">
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <div class="stat-label">Progresso Geral</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:12px;">
+        <div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Avaliados</div>
+          <div style="font-size:16px; font-weight:600; color:var(--accent);" id="count-evaluated">0</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Atendidos</div>
+          <div style="font-size:16px; font-weight:600; color:var(--accent);" id="count-atende">0</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Pendentes</div>
+          <div style="font-size:16px; font-weight:600; color:var(--amber);" id="count-pendente">0</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Não Atendem</div>
+          <div style="font-size:16px; font-weight:600; color:var(--red-accent);" id="count-nao-atende">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="lvs-container"></div>
+    <div class="no-results" id="no-results-lvs">
+      <p>Nenhum item encontrado</p>
+    </div>
+  </div>
+
+  <!-- PUBLICAÇÃO -->
+  <div class="page" id="module-publish">
+    <h1 class="page-title">Publicação</h1>
+
+    <div style="max-width:800px;">
+      <div class="card">
+        <div class="card-title">Status de Publicação</div>
+        <div style="margin-top:16px; padding:16px; background:rgba(255,255,255,0.03); border-radius:6px;">
+          <div style="margin-bottom:12px;">
+            <span style="font-size:11px; font-weight:600; text-transform:uppercase; color:var(--muted);">Status Atual</span>
+            <div style="margin-top:4px;">
+              <span class="badge badge-pending" id="publish-status">Não Publicado</span>
+            </div>
+          </div>
+          <div id="publish-date" style="color:var(--muted); font-size:12px;"></div>
+        </div>
+
+        <div style="margin-top:20px; padding:16px; background:rgba(58,107,53,0.15); border-left:3px solid var(--accent); border-radius:4px;">
+          <p style="font-size:12px; color:var(--light); line-height:1.6;">
+            Ao publicar, uma versão somente leitura será gerada e enviada ao fiscal. 
+            O fiscal poderá visualizar todos os documentos vinculados e fazer avaliações.
+          </p>
+        </div>
+
+        <div class="card-footer" style="margin-top:24px;">
+          <button class="btn btn-primary" id="publish-btn" onclick="publishPortal()">Publicar Portal</button>
+          <button class="btn" id="view-published-btn" onclick="viewPublished()" style="display:none;">Visualizar Publicado</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div class="card-title">Acesso do Fiscal</div>
+        <div style="margin-top:16px;">
+          <p style="font-size:12px; color:var(--light); line-height:1.6; margin-bottom:12px;">
+            O fiscal terá acesso a uma versão publica somente leitura com:
+          </p>
+          <ul style="font-size:12px; color:var(--light); margin-left:20px; line-height:1.8;">
+            <li>Visualização de todos os itens da LVS</li>
+            <li>Documentos vinculados a cada item</li>
+            <li>Possibilidade de fazer avaliações e observações</li>
+            <li>Histórico de pendências e respostas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══════════════════════════════════════ FOOTER ══════════════════════════════════════ -->
+<footer class="with-sidebar">
+  <p>Portal de Evidências da Qualidade © 2024 | Design System GCB</p>
+</footer>
+
+<!-- ══════════════════════════════════════ MODAL UPLOAD DOCUMENTO ══════════════════════════════════════ -->
+<div class="modal" id="modal-upload-doc">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span>Novo Documento</span>
+      <button class="modal-close" onclick="closeModal('modal-upload-doc')">×</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nome do Documento</label>
+      <input type="text" id="form-doc-nome" class="form-input" placeholder="Ex: Plano da Qualidade 2024">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tipo</label>
+      <select id="form-doc-tipo" class="form-select"></select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Código</label>
+      <input type="text" id="form-doc-codigo" class="form-input" placeholder="Ex: PC-001">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Revisão</label>
+      <input type="text" id="form-doc-revisao" class="form-input" placeholder="Ex: 01">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Data</label>
+      <input type="date" id="form-doc-data" class="form-input">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Arquivo PDF</label>
+      <input type="file" id="form-doc-file" class="form-input" accept=".pdf">
+      <span style="font-size:11px; color:var(--muted); margin-top:4px; display:block;">Arquivo simulado para demo</span>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:20px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="uploadDocumento()">Enviar</button>
+      <button class="btn" style="flex:1;" onclick="closeModal('modal-upload-doc')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ MODAL ADICIONAR DOCUMENTO À LVS ══════════════════════════════════════ -->
+<div class="modal" id="modal-add-doc-lvs">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span id="modal-lvs-code">Adicionar Documentos</span>
+      <button class="modal-close" onclick="closeModal('modal-add-doc-lvs')">×</button>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <div class="stat-label">Documentos Disponíveis</div>
+    </div>
+
+    <div id="doc-list-for-lvs" style="max-height:300px; overflow-y:auto;">
+      <!-- Preenchido via JS -->
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:20px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="saveDocsToLVS()">Salvar</button>
+      <button class="btn" style="flex:1;" onclick="closeModal('modal-add-doc-lvs')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ MODAL AVALIAÇÃO LVS ══════════════════════════════════════ -->
+<div class="modal" id="modal-avaliacao-lvs">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span id="modal-eval-code">Avaliação</span>
+      <button class="modal-close" onclick="closeModal('modal-avaliacao-lvs')">×</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Situação da Avaliação</label>
+      <select id="form-eval-status" class="form-select">
+        <option value="">Selecione...</option>
+        <option value="Atende">Atende</option>
+        <option value="Atende parcialmente">Atende Parcialmente</option>
+        <option value="Não atende">Não Atende</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Observações</label>
+      <textarea id="form-eval-obs" class="form-textarea" placeholder="Suas observações..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nome do Auditor</label>
+      <input type="text" id="form-eval-auditor" class="form-input" placeholder="Seu nome">
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:20px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="saveEvaluation()">Salvar Avaliação</button>
+      <button class="btn" style="flex:1;" onclick="closeModal('modal-avaliacao-lvs')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ SCRIPTS ══════════════════════════════════════ -->
+<script src="data.js"></script>
+<script>
+
+let currentContratoId = null;
+let currentLVSCode = null;
+let selectedDocsForLVS = [];
+
+/* ── INIT ── */
+function init() {
+  const params = new URLSearchParams(window.location.search);
+  currentContratoId = params.get('id');
+  
+  if (!currentContratoId) {
+    alert('Contrato não encontrado');
+    window.location.href = 'index.html';
+    return;
+  }
+
+  populateDocumentTypes();
+  renderInfo();
+}
+
+/* ── SIDEBAR ── */
+function selectModule(module) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('module-' + module).classList.add('active');
+
+  document.querySelectorAll('.sidebar-item').forEach(a => a.classList.remove('active'));
+  event.target.classList.add('active');
+
+  if (module === 'lvs') renderLVS();
+  if (module === 'docs') renderDocs();
+  if (module === 'publish') renderPublish();
+}
+
+/* ── INFORMAÇÕES ── */
+function renderInfo() {
+  const contrato = dataManager.getContrato(currentContratoId);
+  if (!contrato) return;
+
+  document.getElementById('header-contrato-id').textContent = contrato.id;
+
+  document.getElementById('info-id').textContent = contrato.id;
+  document.getElementById('info-empresa').textContent = contrato.empresa;
+  document.getElementById('info-cliente').textContent = contrato.cliente;
+  document.getElementById('info-numero').textContent = contrato.numero;
+  document.getElementById('info-objeto').textContent = contrato.objeto;
+  document.getElementById('info-fiscal').textContent = contrato.fiscal;
+  document.getElementById('info-data-inicio').textContent = new Date(contrato.dataInicio).toLocaleDateString('pt-BR');
+  document.getElementById('info-data-termino').textContent = new Date(contrato.dataTermino).toLocaleDateString('pt-BR');
+  document.getElementById('info-status').innerHTML = `<span class="badge badge-status">${contrato.status}</span>`;
+
+  const stats = dataManager.getStatistics(currentContratoId);
+  document.getElementById('stat-docs').textContent = stats.totalDocumentos;
+  document.getElementById('stat-lvs').textContent = stats.totalItensLVS;
+  document.getElementById('stat-progress').textContent = stats.percentualConcluido + '%';
+}
+
+function editarContrato() {
+  alert('Funcionalidade de edição em desenvolvimento');
+}
+
+/* ── DOCUMENTOS ── */
+function renderDocs(query = '') {
+  const documentos = dataManager.getDocumentos(currentContratoId);
+  let filtered = documentos;
+
+  if (query) {
+    const q = query.toLowerCase();
+    filtered = documentos.filter(d =>
+      d.nome.toLowerCase().includes(q) ||
+      d.tipo.toLowerCase().includes(q) ||
+      d.codigo.toLowerCase().includes(q)
+    );
+  }
+
+  document.getElementById('docs-count').textContent = `${filtered.length} documento${filtered.length !== 1 ? 's' : ''}`;
+
+  const tbody = document.getElementById('docs-tbody');
+  const noRes = document.getElementById('no-results-docs');
+
+  if (!filtered.length) {
+    tbody.innerHTML = '';
+    noRes.classList.add('show');
+    return;
+  }
+  noRes.classList.remove('show');
+
+  tbody.innerHTML = filtered.map(d => `
+    <tr>
+      <td>${d.nome}</td>
+      <td><span class="badge badge-type">${d.tipo}</span></td>
+      <td>${d.codigo}</td>
+      <td>${d.revisao}</td>
+      <td style="color:var(--muted);">${new Date(d.dataCriacao).toLocaleDateString('pt-BR')}</td>
+      <td>
+        <button class="btn btn-sm" onclick="viewDoc('${d.id}')">Visualizar</button>
+        <button class="btn btn-sm" onclick="deleteDoc('${d.id}')">Deletar</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function searchDocs(query) {
+  renderDocs(query);
+}
+
+function populateDocumentTypes() {
+  const select = document.getElementById('form-doc-tipo');
+  select.innerHTML = DocumentTypes.map(type => `<option>${type}</option>`).join('');
+}
+
+function openUploadDocModal() {
+  document.getElementById('modal-upload-doc').classList.add('show');
+  document.getElementById('form-doc-data').valueAsDate = new Date();
+}
+
+function uploadDocumento() {
+  const doc = {
+    nome: document.getElementById('form-doc-nome').value,
+    tipo: document.getElementById('form-doc-tipo').value,
+    codigo: document.getElementById('form-doc-codigo').value,
+    revisao: document.getElementById('form-doc-revisao').value,
+    data: document.getElementById('form-doc-data').value
+  };
+
+  if (!doc.nome || !doc.tipo) {
+    alert('Preencha os campos obrigatórios');
+    return;
+  }
+
+  dataManager.addDocumento(currentContratoId, doc);
+  closeModal('modal-upload-doc');
+  
+  document.querySelectorAll('#modal-upload-doc .form-input, #modal-upload-doc .form-select').forEach(e => e.value = '');
+  
+  renderDocs();
+  renderInfo();
+}
+
+function deleteDoc(docId) {
+  if (confirm('Deletar este documento?')) {
+    dataManager.deleteDocumento(currentContratoId, docId);
+    renderDocs();
+  }
+}
+
+function viewDoc(docId) {
+  alert('Visualização de PDF em desenvolvimento');
+}
+
+/* ── LVS ── */
+function renderLVS(query = '') {
+  let lvs = dataManager.getLVS(currentContratoId);
+
+  if (query) {
+    lvs = dataManager.searchLVS(currentContratoId, query);
+  }
+
+  document.getElementById('lvs-count').textContent = `${lvs.length} item${lvs.length !== 1 ? 'ns' : ''}`;
+
+  const stats = dataManager.getStatistics(currentContratoId);
+  const percent = stats.percentualConcluido;
+  document.getElementById('progress-fill').style.width = percent + '%';
+  document.getElementById('count-evaluated').textContent = stats.atende + stats.atendeParc + stats.naoAtende;
+  document.getElementById('count-atende').textContent = stats.atende;
+  document.getElementById('count-pendente').textContent = stats.pendente;
+  document.getElementById('count-nao-atende').textContent = stats.naoAtende;
+
+  const container = document.getElementById('lvs-container');
+  const noRes = document.getElementById('no-results-lvs');
+
+  if (!lvs.length) {
+    container.innerHTML = '';
+    noRes.classList.add('show');
+    return;
+  }
+  noRes.classList.remove('show');
+
+  container.innerHTML = lvs.map(item => {
+    const statusBadge = item.situation === 'Pendente' 
+      ? `<span class="badge badge-pending">${item.situation}</span>`
+      : item.situation === 'Evidência apresentada'
+      ? `<span class="badge badge-status">${item.situation}</span>`
+      : `<span class="badge" style="background:rgba(255,255,255,0.1); color:var(--muted);">${item.situation}</span>`;
+
+    const evalBadge = item.evaluation.status
+      ? `<span class="badge" style="background:${item.evaluation.status === 'Atende' ? 'rgba(58,107,53,0.2)' : item.evaluation.status === 'Atende parcialmente' ? 'rgba(200,168,75,0.2)' : 'rgba(200,90,84,0.2)'}; color:${item.evaluation.status === 'Atende' ? 'var(--accent)' : item.evaluation.status === 'Atende parcialmente' ? 'var(--amber)' : 'var(--red-accent)'};">${item.evaluation.status}</span>`
+      : '';
+
+    return `
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div style="font-size:12px; font-weight:600; color:var(--white); font-family:'Rajdhani';">${item.code}</div>
+            <div class="card-subtitle" style="margin-top:6px;">${item.text}</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            ${statusBadge}
+            ${evalBadge}
+          </div>
+        </div>
+
+        <div class="card-content">
+          <div style="margin-top:12px;">
+            <div class="stat-label">Documentos Vinculados</div>
+            ${item.documents.length > 0
+              ? `<div style="margin-top:8px;">${item.documents.map(d => `<div style="padding:6px; background:rgba(255,255,255,0.03); border-radius:4px; margin-bottom:4px; font-size:12px;">${d.nome} <span style="color:var(--muted);">(${d.tipo})</span></div>`).join('')}</div>`
+              : '<div style="color:var(--muted); font-size:12px; margin-top:4px;">Nenhum documento vinculado</div>'
+            }
+          </div>
+
+          ${item.evaluation.status ? `
+            <div style="margin-top:12px; padding:12px; background:rgba(255,255,255,0.03); border-radius:4px;">
+              <div class="stat-label">Última Avaliação</div>
+              <div style="font-size:12px; color:var(--light); margin-top:6px;">
+                <div>Status: <strong>${item.evaluation.status}</strong></div>
+                <div style="margin-top:4px;">Auditor: <strong>${item.evaluation.auditor}</strong></div>
+                <div style="margin-top:4px;">Data: ${new Date(item.evaluation.date).toLocaleDateString('pt-BR')}</div>
+                ${item.evaluation.observations ? `<div style="margin-top:6px; color:var(--muted);">${item.evaluation.observations}</div>` : ''}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="card-footer">
+          <button class="btn btn-sm" onclick="openAddDocsModal('${item.code}')">+ Documento</button>
+          <button class="btn btn-sm" onclick="openAvaliacaoModal('${item.code}')">Avaliar</button>
+          ${item.evaluation.history.length > 0 ? `<button class="btn btn-sm" onclick="viewHistory('${item.code}')">Histórico</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function filterLVS(filter, btn) {
+  document.querySelectorAll('.toolbar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const contrato = dataManager.getContrato(currentContratoId);
+  let lvs = filter === 'all' ? contrato.lvs : contrato.lvs.filter(i => i.situation === filter || i.evaluation.status === filter);
+
+  const container = document.getElementById('lvs-container');
+  const noRes = document.getElementById('no-results-lvs');
+
+  if (!lvs.length) {
+    container.innerHTML = '';
+    noRes.classList.add('show');
+    return;
+  }
+
+  noRes.classList.remove('show');
+  // Renderiza LVS filtrada
+  renderLVS();
+}
+
+function searchLVS(query) {
+  renderLVS(query);
+}
+
+function openAddDocsModal(code) {
+  currentLVSCode = code;
+  selectedDocsForLVS = [];
+
+  const documentos = dataManager.getDocumentos(currentContratoId);
+  const docList = document.getElementById('doc-list-for-lvs');
+  document.getElementById('modal-lvs-code').textContent = `Documentos para ${code}`;
+
+  if (!documentos.length) {
+    docList.innerHTML = '<div style="color:var(--muted); text-align:center; padding:20px;">Nenhum documento disponível</div>';
+  } else {
+    docList.innerHTML = documentos.map(d => `
+      <div style="padding:8px; margin-bottom:8px; background:rgba(255,255,255,0.03); border-radius:4px; cursor:pointer;" onclick="toggleDocSelection('${d.id}', this)">
+        <input type="checkbox" id="doc-check-${d.id}" style="margin-right:8px;">
+        <span style="font-size:12px;">${d.nome}</span>
+        <span class="badge badge-type" style="margin-left:8px;">${d.tipo}</span>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('modal-add-doc-lvs').classList.add('show');
+}
+
+function toggleDocSelection(docId, element) {
+  const checkbox = element.querySelector('input[type="checkbox"]');
+  checkbox.checked = !checkbox.checked;
+  
+  if (checkbox.checked) {
+    if (!selectedDocsForLVS.includes(docId)) selectedDocsForLVS.push(docId);
+  } else {
+    selectedDocsForLVS = selectedDocsForLVS.filter(id => id !== docId);
+  }
+}
+
+function saveDocsToLVS() {
+  selectedDocsForLVS.forEach(docId => {
+    dataManager.addDocumentToLVS(currentContratoId, currentLVSCode, docId);
+  });
+  
+  closeModal('modal-add-doc-lvs');
+  renderLVS();
+  selectedDocsForLVS = [];
+}
+
+function openAvaliacaoModal(code) {
+  currentLVSCode = code;
+  document.getElementById('modal-eval-code').textContent = `Avaliação - ${code}`;
+  document.getElementById('modal-avaliacao-lvs').classList.add('show');
+}
+
+function saveEvaluation() {
+  const evaluation = {
+    status: document.getElementById('form-eval-status').value,
+    observations: document.getElementById('form-eval-obs').value,
+    auditor: document.getElementById('form-eval-auditor').value
+  };
+
+  if (!evaluation.status) {
+    alert('Selecione uma situação');
+    return;
+  }
+
+  dataManager.updateLVSEvaluation(currentContratoId, currentLVSCode, evaluation);
+  closeModal('modal-avaliacao-lvs');
+  
+  document.getElementById('form-eval-status').value = '';
+  document.getElementById('form-eval-obs').value = '';
+  document.getElementById('form-eval-auditor').value = '';
+
+  renderLVS();
+  renderInfo();
+}
+
+function viewHistory(code) {
+  const item = dataManager.getLVSItem(currentContratoId, code);
+  let historyText = `Histórico - ${code}\n\n`;
+  
+  item.evaluation.history.forEach((h, i) => {
+    historyText += `${i + 1}. Status: ${h.status || 'Não avaliado'} | Data: ${new Date(h.timestamp).toLocaleDateString('pt-BR')}\n`;
+    if (h.observations) historyText += `   Observações: ${h.observations}\n`;
+    historyText += '\n';
+  });
+
+  alert(historyText);
+}
+
+/* ── PUBLICAÇÃO ── */
+function renderPublish() {
+  const contrato = dataManager.getContrato(currentContratoId);
+  const btn = document.getElementById('publish-btn');
+  const viewBtn = document.getElementById('view-published-btn');
+  const statusEl = document.getElementById('publish-status');
+  const dateEl = document.getElementById('publish-date');
+
+  if (contrato.dataPublicacao) {
+    statusEl.textContent = 'Publicado';
+    statusEl.style.background = 'rgba(58,107,53,0.2)';
+    statusEl.style.color = 'var(--accent)';
+    dateEl.textContent = `Publicado em: ${new Date(contrato.dataPublicacao).toLocaleDateString('pt-BR')} às ${new Date(contrato.dataPublicacao).toLocaleTimeString('pt-BR')}`;
+    btn.style.display = 'none';
+    viewBtn.style.display = 'inline-flex';
+  } else {
+    btn.style.display = 'inline-flex';
+    viewBtn.style.display = 'none';
+  }
+}
+
+function publishPortal() {
+  const stats = dataManager.getStatistics(currentContratoId);
+  
+  if (stats.pendente > 0) {
+    alert(`Existem ${stats.pendente} itens pendentes. Deseja publicar mesmo assim?`);
+  }
+
+  dataManager.publishPortal(currentContratoId);
+  renderPublish();
+  alert('Portal publicado com sucesso!');
+}
+
+function viewPublished() {
+  alert('Acesso ao portal publicado em desenvolvimento');
+}
+
+/* ── MODAL FUNCTIONS ── */
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove('show');
+}
+
+/* ── INIT ── */
+init();
+
+</script>
+
+</body>
+</html>

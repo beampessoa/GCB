@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Evidências da Qualidade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════ HEADER ══════════════════════════════════════ -->
+<header>
+  <div class="logo-area">
+    <div style="font-family:'Rajdhani';font-weight:700;font-size:20px;color:var(--accent);">◆</div>
+    <div class="logo-divider"></div>
+    <div class="logo-text">
+      Portal de Evidências
+      <span>Qualidade v1.0</span>
+    </div>
+  </div>
+
+  <nav>
+    <a class="active" onclick="loadPage('dashboard')">Dashboard</a>
+    <a onclick="loadPage('contratos')">Contratos</a>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════ MAIN CONTENT ══════════════════════════════════════ -->
+<main>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <h1 class="page-title">Dashboard</h1>
+
+    <div class="stats-grid" id="stats-container">
+      <div class="stat-card">
+        <div class="stat-label">Total de Contratos</div>
+        <div class="stat-value" id="stat-contratos">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ativos</div>
+        <div class="stat-value" id="stat-ativos">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Em Publicação</div>
+        <div class="stat-value" id="stat-publicados">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total de Documentos</div>
+        <div class="stat-value" id="stat-docs">0</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 28px;">
+      <h2 style="font-size:16px; font-weight:600; color:var(--white); margin-bottom:12px;">Contratos Recentes</h2>
+      <p style="color:var(--muted); font-size:13px; line-height:1.6;">
+        Gerencie seus contratos e evidências de qualidade. Clique em um contrato para acessar detalhes, 
+        documentos e lista de verificação de sistema (LVS).
+      </p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Contrato</th>
+          <th>Cliente</th>
+          <th>Empresa</th>
+          <th>Status</th>
+          <th>Documentos</th>
+          <th>Progresso</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody id="contratos-tbody">
+        <!-- Preenchido via JS -->
+      </tbody>
+    </table>
+
+    <div class="no-results" id="no-results-dash">
+      <p>Nenhum contrato encontrado</p>
+    </div>
+  </div>
+
+  <!-- CONTRATOS -->
+  <div class="page" id="page-contratos">
+    <h1 class="page-title">Gestão de Contratos</h1>
+
+    <div class="section-header">
+      <div class="section-header-left">
+        <h2>Contratos</h2>
+        <span class="section-header-subtitle" id="contratos-count">0 contratos</span>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="openNovoContratoModal()">+ Novo Contrato</button>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span style="color:var(--muted);">🔍</span>
+      <input type="text" placeholder="Buscar contrato..." onkeyup="searchContratos(this.value)">
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Empresa</th>
+          <th>Cliente</th>
+          <th>Número</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="contratos-list-tbody">
+        <!-- Preenchido via JS -->
+      </tbody>
+    </table>
+
+    <div class="no-results" id="no-results-contratos">
+      <p>Nenhum contrato encontrado</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══════════════════════════════════════ FOOTER ══════════════════════════════════════ -->
+<footer>
+  <p>Portal de Evidências da Qualidade © 2024 | Design System GCB</p>
+</footer>
+
+<!-- ══════════════════════════════════════ MODAL NOVO CONTRATO ══════════════════════════════════════ -->
+<div class="modal" id="modal-novo-contrato">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span>Novo Contrato</span>
+      <button class="modal-close" onclick="closeModal('modal-novo-contrato')">×</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Empresa</label>
+      <input type="text" id="form-empresa" class="form-input" placeholder="Nome da empresa">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Cliente</label>
+      <input type="text" id="form-cliente" class="form-input" placeholder="Nome do cliente">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Número do Contrato</label>
+      <input type="text" id="form-numero" class="form-input" placeholder="Ex: PE-2024-1500-A">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Objeto</label>
+      <input type="text" id="form-objeto" class="form-input" placeholder="Descrição do objeto do contrato">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Fiscal</label>
+      <input type="text" id="form-fiscal" class="form-input" placeholder="Nome do fiscal">
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div class="form-group">
+        <label class="form-label">Data Início</label>
+        <input type="date" id="form-data-inicio" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Data Término</label>
+        <input type="date" id="form-data-termino" class="form-input">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select id="form-status" class="form-select">
+        <option value="Ativo">Ativo</option>
+        <option value="Concluído">Concluído</option>
+        <option value="Suspenso">Suspenso</option>
+      </select>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:20px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="createNovoContrato()">Criar</button>
+      <button class="btn" style="flex:1;" onclick="closeModal('modal-novo-contrato')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ SCRIPTS ══════════════════════════════════════ -->
+<script src="data.js"></script>
+<script>
+
+/* ── NAVIGATION ── */
+function loadPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  event.target.classList.add('active');
+
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'contratos') renderContratosList();
+}
+
+/* ── DASHBOARD ── */
+function renderDashboard() {
+  const contratos = dataManager.getContratos();
+  
+  const stats = {
+    total: contratos.length,
+    ativos: contratos.filter(c => c.status === 'Ativo').length,
+    publicados: contratos.filter(c => c.dataPublicacao).length,
+    docs: contratos.reduce((sum, c) => sum + c.documentos.length, 0)
+  };
+
+  document.getElementById('stat-contratos').textContent = stats.total;
+  document.getElementById('stat-ativos').textContent = stats.ativos;
+  document.getElementById('stat-publicados').textContent = stats.publicados;
+  document.getElementById('stat-docs').textContent = stats.docs;
+
+  const tbody = document.getElementById('contratos-tbody');
+  const noRes = document.getElementById('no-results-dash');
+
+  if (!contratos.length) {
+    tbody.innerHTML = '';
+    noRes.classList.add('show');
+    return;
+  }
+  noRes.classList.remove('show');
+
+  tbody.innerHTML = contratos.map(c => {
+    const stats = dataManager.getStatistics(c.id);
+    const progress = stats.percentualConcluido;
+    return `
+      <tr>
+        <td><a onclick="goToContrato('${c.id}')" style="cursor:pointer;">${c.numero}</a></td>
+        <td>${c.cliente}</td>
+        <td>${c.empresa}</td>
+        <td><span class="badge badge-status">${c.status}</span></td>
+        <td>${c.documentos.length}</td>
+        <td>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${progress}%"></div>
+          </div>
+          <span style="font-size:11px; color:var(--muted);">${progress}%</span>
+        </td>
+        <td>
+          <button class="btn btn-sm" onclick="goToContrato('${c.id}')">Abrir</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* ── CONTRATOS LIST ── */
+function renderContratosList(query = '') {
+  let contratos = dataManager.getContratos();
+  
+  if (query) {
+    const q = query.toLowerCase();
+    contratos = contratos.filter(c =>
+      c.numero.toLowerCase().includes(q) ||
+      c.empresa.toLowerCase().includes(q) ||
+      c.cliente.toLowerCase().includes(q)
+    );
+  }
+
+  document.getElementById('contratos-count').textContent = `${contratos.length} contrato${contratos.length !== 1 ? 's' : ''}`;
+
+  const tbody = document.getElementById('contratos-list-tbody');
+  const noRes = document.getElementById('no-results-contratos');
+
+  if (!contratos.length) {
+    tbody.innerHTML = '';
+    noRes.classList.add('show');
+    return;
+  }
+  noRes.classList.remove('show');
+
+  tbody.innerHTML = contratos.map(c => `
+    <tr>
+      <td><a onclick="goToContrato('${c.id}')" style="cursor:pointer;">${c.id}</a></td>
+      <td>${c.empresa}</td>
+      <td>${c.cliente}</td>
+      <td>${c.numero}</td>
+      <td><span class="badge badge-status">${c.status}</span></td>
+      <td>
+        <button class="btn btn-sm" onclick="goToContrato('${c.id}')">Abrir</button>
+        <button class="btn btn-sm" onclick="deleteContrato('${c.id}')">Deletar</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function searchContratos(query) {
+  renderContratosList(query);
+}
+
+/* ── MODAL FUNCTIONS ── */
+function openNovoContratoModal() {
+  document.getElementById('modal-novo-contrato').classList.add('show');
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove('show');
+}
+
+function createNovoContrato() {
+  const contrato = {
+    empresa: document.getElementById('form-empresa').value,
+    cliente: document.getElementById('form-cliente').value,
+    numero: document.getElementById('form-numero').value,
+    objeto: document.getElementById('form-objeto').value,
+    fiscal: document.getElementById('form-fiscal').value,
+    dataInicio: document.getElementById('form-data-inicio').value,
+    dataTermino: document.getElementById('form-data-termino').value,
+    status: document.getElementById('form-status').value
+  };
+
+  if (!contrato.empresa || !contrato.cliente || !contrato.numero) {
+    alert('Preencha os campos obrigatórios');
+    return;
+  }
+
+  dataManager.createContrato(contrato);
+  closeModal('modal-novo-contrato');
+  
+  document.querySelectorAll('.form-input, .form-select').forEach(e => e.value = '');
+  
+  renderContratosList();
+}
+
+function deleteContrato(id) {
+  if (confirm('Tem certeza que deseja deletar este contrato?')) {
+    dataManager.deleteContrato(id);
+    renderContratosList();
+    renderDashboard();
+  }
+}
+
+/* ── NAVIGATION TO CONTRACT ── */
+function goToContrato(contratoId) {
+  window.location.href = `contract.html?id=${contratoId}`;
+}
+
+/* ── INIT ── */
+renderDashboard();
+
+</script>
+
+</body>
+</html>
